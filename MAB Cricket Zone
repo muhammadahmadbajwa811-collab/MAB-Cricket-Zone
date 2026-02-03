@@ -1,0 +1,988 @@
+//                                      |------------------------------------|
+//                                      |====      MAB Cricket Zone      ====|  
+//                                      |------------------------------------|    
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <conio.h>
+#include <windows.h>
+#include <iomanip>
+using namespace std;
+
+bool additem();
+bool removeitem();
+bool viewinventory();
+bool sellitem();
+bool updateprice();
+void colour(int c);
+
+int main()
+{
+    system("cls");
+
+    colour(13); //light purple colour
+    cout<<R"(                      ___       __   _______   ___       ________  ________  _____ ______   _______           _________  ________ )"<<endl;           
+    cout<<R"(                     |\  \     |\  \|\  ___ \ |\  \     |\   ____\|\   __  \|\   _ \  _   \|\  ___ \         |\___   ___\\   __  \)"<<endl;           
+    cout<<R"(                     \ \  \    \ \  \ \   __/|\ \  \    \ \  \___|\ \  \|\  \ \  \\\__\ \  \ \   __/|        \|___ \  \_\ \  \|\  \)"<<endl;          
+    cout<<R"(                      \ \  \  __\ \  \ \  \_|/_\ \  \    \ \  \    \ \  \\\  \ \  \\|__| \  \ \  \_|/__           \ \  \ \ \  \\\  \)"<<endl;         
+    cout<<R"(                       \ \  \|\__\_\  \ \  \_|\ \ \  \____\ \  \____\ \  \\\  \ \  \    \ \  \ \  \_|\ \           \ \  \ \ \  \\\  \)"<<endl;        
+    cout<<R"(                        \ \____________\ \_______\ \_______\ \_______\ \_______\ \__\    \ \__\ \_______\           \ \__\ \ \_______\)"<<endl;       
+    cout<<R"(                         \|____________|\|_______|\|_______|\|_______|\|_______|\|__|     \|__|\|_______|            \|__|  \|_______|)"<<endl;
+    cout<<endl;
+    colour(10); //light green colour       
+    cout<<R"( _____ ______   ________  ________          ________  ________  ___  ________  ___  __    _______  _________  )"<<endl;                              
+    cout<<R"(|\   _ \  _   \|\   __  \|\   __  \        |\   ____\|\   __  \|\  \|\   ____\|\  \|\  \ |\  ___ \|\___   ___\)"<<endl;                              
+    cout<<R"(\ \  \\\__\ \  \ \  \|\  \ \  \|\ /_       \ \  \___|\ \  \|\  \ \  \ \  \___|\ \  \/  /|\ \   __/\|___ \  \_|)"<<endl;                              
+    cout<<R"( \ \  \\|__| \  \ \   __  \ \   __  \       \ \  \    \ \   _  _\ \  \ \  \    \ \   ___  \ \  \_|/__  \ \  \ )"<<endl;                              
+    cout<<R"(  \ \  \    \ \  \ \  \ \  \ \  \|\  \       \ \  \____\ \  \\  \\ \  \ \  \____\ \  \\ \  \ \  \_|\ \  \ \  \ )"<<endl;                             
+    cout<<R"(   \ \__\    \ \__\ \__\ \__\ \_______\       \ \_______\ \__\\ _\\ \__\ \_______\ \__\\ \__\ \_______\  \ \__\ )"<<endl;                            
+    cout<<R"(    \|__|     \|__|\|__|\|__|\|_______|        \|_______|\|__|\|__|\|__|\|_______|\|__| \|__|\|_______|   \|__| )"<<endl;
+    cout<<endl;
+    colour(11); //light cyan colour                            
+    cout<<R"(                                      ________  ________  ________   _______ )"<<endl;                                                                                                    
+    cout<<R"(                                     |\_____  \|\   __  \|\   ___  \|\  ___ \)"<<endl;                                                                                                    
+    cout<<R"(                                      \|___/  /\ \  \|\  \ \  \\ \  \ \   __/|)"<<endl;                                                                                                   
+    cout<<R"(                                          /  / /\ \  \\\  \ \  \\ \  \ \  \_|/__)"<<endl;                                                                                                 
+    cout<<R"(                                         /  /_/__\ \  \\\  \ \  \\ \  \ \  \_|\ \)"<<endl;                                                                                                
+    cout<<R"(                                        |\________\ \_______\ \__\\ \__\ \_______\)"<<endl;                                                                                               
+    cout<<R"(                                         \|_______|\|_______|\|__| \|__|\|_______|)"<<endl; 
+
+    colour(15);
+                                    
+    system("pause");
+    system("cls");
+    
+    while(true)
+    {
+        system("cls");
+
+        colour(5);   //purple colour     
+        cout<<"\n/////////////////////////////"<<endl;
+        cout<<"|         MENU PAGE         |"<<endl;
+        cout<<"/////////////////////////////\n"<<endl;
+
+        colour(3); //cyan colour
+        cout<<"1. Login as Admin."<<endl;
+        cout<<"2. Login as Customer."<<endl;
+        cout<<"3. Exit."<<endl;
+
+        colour(15); //bright white colour
+        cout<<"Enter your choice: ";
+        
+        char choice;
+        char choicearray[3];
+        int i=0;
+
+        while (true)
+        {
+            choice=getch();
+
+            if (choice=='\r')
+            {
+                choicearray[i]='\0';
+                break;
+            }
+
+            if (choice>='1' && choice<='3' && i<1)
+            {
+                choicearray[i]=choice;
+                cout<<choice;
+                i++;
+            }
+
+            if (choice=='\b' && i>0)
+            {
+                i--;
+                cout<<"\b \b";
+            }
+        }
+
+        string choice1=choicearray;
+
+        if (choice1=="1")
+        {
+            char password;
+            string username;
+            char number[9];  
+            int i = 0;
+
+            system("cls");
+
+            colour(5); //purple colour
+            cout<<"\n////////////////////////////////////";
+            cout<<"\n|         ADMIN LOGIN PAGE         |";
+            cout<<"\n////////////////////////////////////\n"<<endl;
+
+            colour(15); //bright white colour
+            cout<<"Enter Username: ";
+            cin>>username;
+
+            cout<<"Enter Pin (max 8 digits): ";
+
+            while (true)
+            {
+                password=getch();
+
+                if (password=='\r')
+                {
+                    number[i]='\0';
+                    break;
+                }
+
+                if (password>='0' && password<='9' && i<8)
+                {
+                    number[i]=password;
+                    cout<<password;
+                    i++;
+                }
+
+                if (password=='\b' && i>0)
+                {
+                    i--;
+                    cout<<"\b \b";
+                }
+            }
+            string passwordstr=number;
+
+            if (username=="AhmadBajwa" && passwordstr=="12345678")
+            {
+                system("cls");
+                
+                colour(10); //light green colour
+                cout<<"\nYou successfully loged-in as Admin\n"<<endl;
+                colour(13); //light purple colour
+                cout<<"WELCOME MUHAMMAD AHMAD BAJWA**"<<endl;
+                colour(15); //bright white colour
+                system("pause");
+                
+                while(true)
+                {
+                    system("cls");
+                    colour(5); //purple colour
+                    cout<<"\n//////////////////////////////////";
+                    cout<<"\n|         ADMIN DASHBOARD         |";
+                    cout<<"\n//////////////////////////////////\n"<<endl;
+                    colour(3); //cyan colour
+                    cout<<"1. Add Item. "<<endl;
+                    cout<<"2. Remove Item. "<<endl;
+                    cout<<"3. Update Item Price. "<<endl;
+                    cout<<"4. View Inventory. "<<endl;
+                    cout<<"5. Sell Item."<<endl;
+                    cout<<"6. Logout. "<<endl;
+                    colour(15); //bright white colour
+                    cout<<"Enter you choice: ";
+                    
+                    char choice;
+                    char choicearray[6];
+                    int i=0;
+
+                    while (true)
+                    {
+                        choice=getch();
+
+                        if (choice=='\r')
+                        {
+                            choicearray[i]='\0';
+                            break;
+                        }
+
+                        if (choice>='1' && choice<='6' && i<1)
+                        {
+                            choicearray[i]=choice;
+                            cout<<choice;
+                            i++;
+                        }
+
+                        if (choice=='\b' && i>0)
+                        {
+                            i--;
+                            cout<<"\b \b";
+                        }
+                    }
+
+                    string choice1=choicearray;
+
+                    if (choice1=="1")
+                    {
+                        additem();    
+                    }
+                    else if (choice1=="2")
+                    {
+                        removeitem();
+                    }
+                    else if (choice1=="3")
+                    {
+                        updateprice();
+                    }
+                    else if (choice1=="4")
+                    {
+                        viewinventory();
+                    }
+                    else if (choice1=="5")
+                    {
+                        sellitem();
+                    }
+                    else if (choice1=="6")
+                    {
+                        system("cls");
+                        break;       
+                    }
+                }
+            }
+            else
+            {
+                system("cls");
+                colour(4); //red colour
+                cout<<"\nInvalid Username or Pin!"<<endl;
+                colour(15); //bright white colour
+                system("pause");        
+            }
+        }
+        else if (choice1=="2")
+        {
+            while (true)
+            {
+                system("cls");
+                colour(5); //purple colour
+                cout<<"\n///////////////////////////////////////";
+                cout<<"\n|         CUSTOMER LOGIN PAGE         |";
+                cout<<"\n///////////////////////////////////////\n"<<endl;
+                colour(3); //cyan colour
+                cout<<"1. Sign In\n";
+                cout<<"2. Sign Up\n";
+                cout<<"3. Back to Menu\n";
+                colour(15); //bright white colour
+                cout<<"Enter your choice: ";
+
+                char choice;
+                char choicearray[3];
+                int i=0;
+
+                while (true)
+                {
+                    choice=getch();
+
+                    if (choice=='\r')
+                    {
+                        choicearray[i]='\0';
+                        break;
+                    }
+
+                    if (choice>='1' && choice<='3' && i<1)
+                    {
+                        choicearray[i]=choice;
+                        cout<<choice;
+                        i++;
+                    }
+
+                    if (choice=='\b' && i>0)
+                    {
+                        i--;
+                        cout<<"\b \b";
+                    }
+                }
+
+                string choice1=choicearray;
+
+                if (choice1=="1")
+                {
+                    system("cls");
+                    string user,fileUser,filePass;
+                    bool found=false;
+
+                    colour(5); //purple colour
+                    cout<<"\n/////////////////////////////////////////";
+                    cout<<"\n|         CUSTOMER SIGN IN PAGE         |";
+                    cout<<"\n/////////////////////////////////////////\n"<<endl;
+                    colour(15); //bright white colour
+                    cout<<"Username: ";
+                    cin>>user;
+                    
+                    cout<<"Pin (max 8 digits): ";
+
+                    char ch;
+                    char passinArr[9];
+                    int i=0;
+
+                    while (true)
+                    {
+                        ch=getch();
+
+                        if (ch=='\r')
+                        {
+                            passinArr[i]='\0';
+                            break;
+                        }
+
+                        if (ch>='0' && ch<='9' && i<8)
+                        {
+                            passinArr[i]=ch;
+                            cout<<ch;
+                            i++;
+                        }
+
+                        if (ch=='\b' && i>0)
+                        {
+                            i--;
+                            cout<<"\b \b";
+                        }
+                    }
+
+                    string passin=passinArr;
+
+                    ifstream file("Customers.txt");
+
+                    while (file>>fileUser>>filePass)
+                    {
+                        if (fileUser==user && filePass==passin)
+                        {
+                            found=true;
+                            break;
+                        }
+                    }
+                    file.close();
+
+                    if (found)
+                    {
+                        system("cls");
+                        colour(10); //light green colour
+                        cout<<"\nLogin successful.";
+                        colour(13); //light purple colour
+                        cout<<"Welcome "<<user<<"!\n";
+                        colour(15); //bright white colour
+                        system("pause");
+
+                        while(true)
+                        {
+                            system("cls");
+
+                            colour(5); //purple colour
+                            cout<<"\n//////////////////////////////////////";
+                            cout<<"\n|         CUSTOMER DASHBOARD         |";
+                            cout<<"\n//////////////////////////////////////\n"<<endl;
+                            colour(3); //cyan colour
+                            cout<<"1. View Inventory. "<<endl;
+                            cout<<"2. Purchase an Item. "<<endl;
+                            cout<<"3. logout."<<endl;
+                            colour(15); //bright white colour
+                            cout<<"Enter your choice: ";
+
+                            char choice;
+                            char choicearray[3];
+                            int i=0;
+
+                            while (true)
+                            {
+                                choice=getch();
+
+                                if (choice=='\r')
+                                {
+                                    choicearray[i]='\0';
+                                    break;
+                                }
+
+                                if (choice>='1' && choice<='3' && i<1)
+                                {
+                                    choicearray[i]=choice;
+                                    cout<<choice;
+                                    i++;
+                                }
+
+                                if (choice=='\b' && i>0)
+                                {
+                                    i--;
+                                    cout<<"\b \b";
+                                }
+                            }
+
+                            string choice1=choicearray;
+
+                            if (choice1=="1")
+                            {
+                                viewinventory();
+                            }
+                            else if (choice1=="2")
+                            {
+                                sellitem();
+                            }
+                            else if (choice1=="3")
+                            {
+                                system("cls");
+                                break;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        colour(4); //red colour
+                        system("cls");
+                        cout<<"\nInvalid username or pin!\n";
+                        colour(15); //bright white colour
+                        system("pause");
+                    }                   
+                }
+                else if (choice1=="2")
+                {
+                    system("cls");
+                    string username;
+
+                    colour(5); //purple colour
+                    cout<<"\n////////////////////////////////////";
+                    cout<<"\n|         CUSTOMER SIGN UP         |";
+                    cout<<"\n////////////////////////////////////\n"<<endl;
+                    colour(15); //bright white colour
+                    cout<<"Create Username: ";
+                    cin>>username;
+                    
+                    cout<<"Create Pin (max 8 digits): ";
+
+                    char ch;
+                    char passupArr[9];
+                    int i=0;
+
+                    while (true)
+                    {
+                        ch=getch();
+
+                        if (ch=='\r')
+                        {
+                            passupArr[i]='\0';
+                            break;
+                        }
+
+                        if (ch>='0' && ch<='9' && i<8)
+                        {
+                            passupArr[i]=ch;
+                            cout<<ch;
+                            i++;
+                        }
+
+                        if (ch=='\b' && i>0)
+                        {
+                            i--;
+                            cout<<"\b \b";
+                        }
+                    }
+
+                    string passup=passupArr;
+
+                    ofstream file("Customers.txt",ios::app);
+                    file<<username<<" "<<passup<<endl;
+                    file.close();
+
+                    colour(13); //light purple colour
+                    system("cls");
+                    cout<<username;
+                    colour(10); //light green colour
+                    cout<<", your account has been created successfully!\n";
+                    colour(15); //bright white colour
+                    system("pause");
+                }
+                else if (choice1=="3")
+                {
+                    break;
+                }
+            }        
+        }
+        else if (choice1=="3")
+        {
+            system("cls");
+            colour(14); //yellow colour
+            cout<<"\nThank you for visiting MAB Cricket Zone."<<endl;
+            break;
+        }
+    }
+}
+bool additem()
+{
+    system("cls");
+    ofstream file("Inventory.txt" , ios::app);
+
+    string name="",brand="";
+    string priceStr="",quantityStr= "";
+    char ch;
+
+    colour(5); //purple colour
+    cout<<"\n/////////////////////////////";
+    cout<<"\n|         ADD ITEM          |";
+    cout<<"\n/////////////////////////////\n"<<endl;
+
+    colour(15); //bright white colour
+    cout<<"Enter Item name: ";
+    while ((ch=getch()) != '\r')
+    {
+        if (isalpha(ch))
+        {
+            name=name+ch;
+            cout<<ch;
+        }
+        else if (ch=='\b' && !name.empty())
+        {
+            name.pop_back();
+            cout<<"\b \b";
+        }
+    }
+    cout<<endl;
+
+    cout<<"Enter Brand name: ";
+    while ((ch=getch()) != '\r')
+    {
+        if (isalpha(ch))
+        {
+            brand=brand+ch;
+            cout<<ch;
+        }
+        else if (ch=='\b' && !brand.empty())
+        {
+            brand.pop_back();
+            cout<<"\b \b";
+        }
+    }
+    cout<<endl;
+
+    cout<<"Enter Price: "; 
+    while ((ch=getch()) != '\r')
+    {
+        if (isdigit(ch))
+        {
+            priceStr=priceStr+ch;
+            cout<<ch;
+        }
+        else if (ch=='\b' && !priceStr.empty())
+        {
+            priceStr.pop_back();
+            cout<<"\b \b";
+        }
+    }
+    cout<<endl;
+
+    cout<<"Enter Quantity: ";
+    while ((ch=getch()) != '\r')
+    {
+        if (isdigit(ch))
+        {
+            quantityStr=quantityStr+ch;
+            cout<<ch;
+        }
+        else if (ch=='\b' && !quantityStr.empty())
+        {
+            quantityStr.pop_back();
+            cout<<"\b \b";
+        }
+    }
+    cout<<endl;
+
+    int price=stoi(priceStr);
+    int quantity=stoi(quantityStr);
+
+    file<<left<<setw(25)<<("Item: " + name)<<" | "<<setw(20)<<("Brand: "+brand)<<" | "<<setw(15)<<("Price: "+priceStr)<<" | "<<setw(15)<<("Quantity: "+quantityStr)<<endl;
+
+    file.close();
+
+    system("cls");
+    colour(10); //light green colour
+    cout<<"\n"<<quantity<<" "<<brand<<" "<<name<<" has been added successfully!\n";
+    colour(15); //bright white colour
+    system("pause");
+    return true;
+}
+bool removeitem()
+{
+    system("cls");
+    string removename="",removebrand="";
+    char ch;
+    
+    colour(5); //purple colour
+    cout<<"\n//////////////////////////////";
+    cout<<"\n|        REMOVE ITEM         |";
+    cout<<"\n//////////////////////////////\n"<<endl;
+
+    colour(15); //bright white colour
+    cout<<"Enter Item name: ";
+
+    while((ch=getch()) != '\r')
+    {
+        if(isalpha(ch))
+        {
+            removename=removename+ch;
+            cout<<ch;
+        }
+        else if(ch=='\b' && !removename.empty())
+        {
+            removename.pop_back();
+            cout<<"\b \b";
+        }
+    }
+    cout<<endl;
+
+    cout<<"\nEnter Brand: ";
+    
+    while((ch=getch()) != '\r')
+    {
+        if(isalpha(ch))
+        {
+            removebrand=removebrand+ch;
+            cout<<ch;
+        }
+        else if(ch=='\b' && !removebrand.empty())
+        {
+            removebrand.pop_back();
+            cout<<"\b \b";
+        }
+    }
+    cout<<endl;
+
+    ifstream file("Inventory.txt");
+    ofstream temp("temp.txt");
+
+    string line;
+    bool found=false;
+
+    while (getline(file,line))
+    {
+        if (line.find("Item: "+removename) != string::npos && line.find("Brand: "+removebrand) != string::npos)
+        {
+            found=true;
+        }
+        
+        else
+        {
+            temp<<line<<endl;
+        }
+    }
+    file.close();
+    temp.close();
+     
+    remove("Inventory.txt");
+    rename("temp.txt" , "Inventory.txt");
+    
+    if (found)
+    {
+        colour(10); //light green colour
+        system("cls");
+        cout<<"\n"<<removebrand<<" "<<removename<<" has been successfully removed."<<endl;
+        colour(15); //bright white colour
+        system("pause"); 
+        return true;
+    }
+    else
+    {
+        colour(4); //red colour
+        system("cls");
+        cout<<"Item not Found!!"<<endl;
+        colour(15); //bright white colour
+        system("pause");
+        return false;
+    }
+}
+bool viewinventory()
+{
+    system("cls");
+    ifstream file("Inventory.txt", ios::in);
+    string line;
+
+    if(!file)
+    {
+        colour(4); //red colour
+        system("cls");
+        cout<<"Inventory file not Found! "<<endl;
+        colour(15); //bright white colour
+        system("pause");
+        return false;
+    }
+
+    colour(5); //purple colour
+    cout<<"\n/////////////////////////////////////////////////////////////////////";
+    cout<<"\n|                             INVENTORY                             |";
+    cout<<"\n/////////////////////////////////////////////////////////////////////\n"<<endl;
+
+    colour(3); //cyan colour
+    bool found=false;
+
+    while(getline(file,line))
+    {
+        cout<<line<<endl;
+        found=true;
+    }
+    file.close();
+
+    if(!found)
+    {
+        colour(4); //red colour
+        system("cls");
+        cout<<"\nInventory is Empty. "<<endl;
+        colour(15); //bright white colour
+        system("pause");
+        return false;
+    }
+    colour(15);
+    system("pause");
+    return true;
+}
+bool sellitem()
+{
+    system("cls");
+    string buyname="",buybrand="";
+    string buyquantity="";
+    char ch;
+
+    colour(5); //purple colour
+    cout<<"\n//////////////////////////////////////////////////////";
+    cout<<"\n|                   PURCHASE ITEMS                   |";
+    cout<<"\n//////////////////////////////////////////////////////\n"<<endl;
+
+    colour(15); //bright white colour
+    cout<<"Enter the name of item you want to buy: ";
+    while((ch=getch()) != '\r')
+    {
+        if(isalpha(ch))
+        {
+            buyname=buyname+ch;
+            cout<<ch;
+        }
+        else if(ch=='\b' && !buyname.empty())
+        {
+            buyname.pop_back();
+            cout<<"\b \b";
+        }
+    }
+    cout<<endl;
+
+    cout<<"Enter Brand name: ";
+    while((ch=getch()) != '\r')
+    {
+        if(isalpha(ch))
+        {
+            buybrand=buybrand+ch;
+            cout<<ch;
+        }
+        else if(ch=='\b' && !buybrand.empty())
+        {
+            buybrand.pop_back();
+            cout<<"\b \b";
+        }
+    }
+    cout<<endl;
+
+    cout<<"Enter Quantity: ";
+    while((ch=getch()) != '\r')
+    {
+        if(isdigit(ch))
+        {
+            buyquantity=buyquantity+ch;
+            cout<<ch;
+        }
+        else if(ch=='\b' && !buyquantity.empty())
+        {
+            buyquantity.pop_back();
+            cout<<"\b \b";
+        }
+    }
+    cout<<endl;
+
+    int buyquantity1=stoi(buyquantity);
+
+    if(buyquantity.empty())
+    {
+        colour(4); //red colour
+        system("cls");
+        cout<<"Invalid Quantity!"<<endl;
+        colour(15); //bright white colour
+        system("pause");
+        return false;
+    }
+    
+    ifstream file("Inventory.txt");
+    ofstream temp("temp.txt");
+
+    string line;
+    bool found=false;
+    bool purchase=false;
+
+    while(getline(file,line))
+    {
+        if (line.find("Item: "+buyname)!=string::npos && line.find("Brand: "+buybrand)!=string::npos)
+        {
+            found=true;
+
+            int pricepos=line.find("Price: ");
+            int quantitypos=line.find("Quantity: ");
+
+            string price=line.substr(pricepos+7,8);
+            price.erase(price.find_last_not_of(" \n\r\t")+1);
+            
+            string quantity=line.substr(quantitypos+10);
+            quantity.erase(quantity.find_last_not_of(" \n\r\t")+1);
+
+            int quantity1=stoi(quantity);
+
+            if (quantity1>=buyquantity1)
+            {
+                quantity1=quantity1-buyquantity1;
+                
+                purchase=true;
+
+                temp<<left<<setw(25)<<("Item: " + buyname)<< " | "<<setw(20)<<("Brand: " + buybrand)<<" | "<<setw(15)<<("Price: "+price)<<" | "<<setw(15)<<("Quantity: "+to_string(quantity1))<<endl;
+
+                colour(10); //light green colour
+                system("cls");
+                cout<<"You have successfully purchased "<<buyquantity1<<" "<<buybrand<<" "<<buyname<<" from MAB Cricket Zone."<<endl;
+                colour(13); //light purple colour
+                cout<<"Thank you for visiting."<<endl;
+                colour(15); //bright white colour
+                system("pause");
+            }
+            else
+            {
+                temp<<line<<endl;
+                colour(4); //red colour
+                system("cls");
+                cout<<"Not enough "<<buybrand<<" "<<buyname<<" are available!"<<endl;
+                colour(15); //bright white colour
+                system("pause");
+            }
+        }
+        else
+        {
+            if(!line.empty())
+            {
+                temp<<line<<endl;
+            }    
+        }
+    }
+    file.close();
+    temp.close();
+
+    remove("Inventory.txt");
+    rename("temp.txt" , "Inventory.txt");
+
+    if (!found)
+    {
+        colour(4); //red colour
+        system("cls");
+        cout<<"Item not Found!!"<<endl;
+        colour(15); //bright white colour
+        system("pause");
+        return false;
+    }
+    
+    return purchase;
+}
+bool updateprice()
+{
+    system("cls");
+    string updatename="",updatebrand="";
+    string newprice="";
+    char ch;
+
+    colour(5); //purple colour
+    cout<<"\n//////////////////////////////";
+    cout<<"\n|      UPDATE ITEM PRICE     |";
+    cout<<"\n//////////////////////////////\n"<<endl;
+
+    colour(15); //bright white colour
+    cout<<"Enter Item Name: ";
+    while((ch=getch()) != '\r') 
+    {
+        if(isalpha(ch)) 
+        { 
+            updatename=updatename+ch; 
+            cout<<ch; 
+        }
+        else if(ch=='\b' && !updatename.empty()) 
+        { 
+            updatename.pop_back(); 
+            cout<<"\b \b"; 
+        }
+    }
+    cout<<endl;
+
+    cout<<"Enter Brand Name: ";
+    while((ch=getch()) != '\r') 
+    {
+        if(isalpha(ch)) 
+        { 
+            updatebrand=updatebrand+ch;
+            cout<<ch; 
+        }
+        else if(ch=='\b' && !updatebrand.empty()) 
+        { 
+            updatebrand.pop_back(); 
+            cout<<"\b \b"; 
+        }
+    }
+    cout<<endl;
+
+    ifstream file("Inventory.txt");
+    ofstream temp("temp.txt");
+
+    string line;
+    bool found=false;
+
+    while (getline(file,line)) 
+    {
+        if(line.find("Item: "+updatename)!=string::npos && line.find("Brand: "+updatebrand)!=string::npos) 
+        {
+            found=true;
+            
+            cout<<"\nEnter New Price: ";
+            while((ch=getch()) != '\r') 
+            {
+                if(isdigit(ch)) 
+                { 
+                    newprice=newprice+ch; 
+                    cout<<ch; 
+                }
+                else if(ch=='\b' && !newprice.empty()) 
+                { 
+                    newprice.pop_back(); 
+                    cout<<"\b \b"; 
+                }
+            }
+            
+            int quantitypos=line.find("Quantity: ");
+        
+            string quantity=line.substr(quantitypos+10);
+
+            quantity.erase(quantity.find_last_not_of(" \n\r\t")+1);
+
+            temp<<left<<setw(25)<<("Item: "+updatename)<<" | "<<setw(20)<<("Brand: "+updatebrand)<<" | "<<setw(15)<<("Price: "+newprice)<<" | "<<setw(15)<<("Quantity: "+quantity)<<endl;
+        }
+        else
+        {
+            if(!line.empty())
+            {
+                temp<<line<<endl;
+            }
+        }
+    }
+
+    file.close();
+    temp.close();
+
+    remove("Inventory.txt");
+    rename("temp.txt", "Inventory.txt");
+
+    if (found) 
+    {
+        system("cls");
+        colour(10); //light green colour
+        cout<<"\n\n"<<updatebrand<<" "<<updatename<<" Price has been updated successfully!"<<endl;
+        colour(15); //bright white colour
+        system("pause");
+    } 
+    else 
+    {
+        system("cls");
+        colour(4); //red colour
+        cout<<"\n\nItem not found!"<<endl;
+        colour(15); //bright white colour
+        system("pause");
+    }
+    
+    return found;
+}
+void colour(int c)
+{
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), c);
+}
